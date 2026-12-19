@@ -1,0 +1,28 @@
+[
+  {
+    "name": "java",
+    "base": "jdk17.0.21_1",
+    "check": "bin/java.exe",
+    "sha256": "2c8f079d861a42574718085186dccd0a15376dd6922f6abd395b4be436d780c2",
+    "urls": ["https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-windows-x64-jdk.zip"]
+  },
+  {
+    "name": "mariadb",
+    "base": "mariadb-11.8.10-winx64",
+    "check": "bin/mariadbd.exe",
+    "sha256": "05d04b46763ea3dc9111bfc82dc061e0a158c682a73d31ba34b13f2653c88d17",
+    "urls": ["https://archive.mariadb.org/mariadb-11.8.10/winx64-packages/mariadb-11.8.10-winx64.zip", "https://downloads.mariadb.org/rest-api/mariadb/11.8.10/mariadb-11.8.10-winx64.zip"]
+  },
+  {
+    "name": "php",
+    "base": "",
+    "check": "php.exe",
+    "sha256": "ed349675f2a8d34dd19867285465ee594e24157c4969c1fe7538366892f0eaa6",
+    "urls": ["https://downloads.php.net/~windows/releases/php-8.4.29-nts-Win32-vs17-x64.zip", "https://downloads.php.net/~windows/releases/archives/php-8.4.29-nts-Win32-vs17-x64.zip"]
+  },
+  {
+    "name": "vc-redist",
+    "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+    "urls": ["https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe"]
+  }
+]

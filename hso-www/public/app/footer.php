@@ -1,0 +1,1 @@
+</main><footer class="game-footer">© <?= date('Y') ?> · Được vận hành bởi <strong><?= h(settings()['operator']) ?></strong><br><a href="<?= h(url('thong_tin_game.php')) ?>">Hỗ trợ</a> · <a href="<?= h(url('admin/')) ?>">Quản trị</a></footer></div></body></html>

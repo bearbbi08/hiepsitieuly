@@ -1,0 +1,83 @@
+<?php
+[$walletUser, $walletAccount, $walletCharacters, $walletCharacter] = wallet_selection();
+$wallet = null;
+$walletError = '';
+if ($walletAccount && $walletCharacter && $connection && ($connection['wallet_version'] ?? 0) === 1) {
+    try {
+        $snapshot = live_read('/v1/wallet/' . $walletAccount['id'] . '/' . $walletCharacter['id']);
+        $wallet = $snapshot['wallet'];
+    } catch (RuntimeException | InvalidArgumentException $e) {
+        $walletError = $e->getMessage();
+    }
+}
+?>
+<section class="panel" id="player-wallet">
+    <h2>Vàng &amp; Ngọc</h2>
+    <p class="section-note">Cấp hoặc thu hồi số dư theo nhân vật của từng tài khoản, online hoặc offline.</p>
+    <form method="get" action="<?= h(url('admin/buff-items.php#player-wallet')) ?>">
+        <label class="field"><span>Tên đăng nhập game</span>
+            <input type="search" name="wallet_user" required maxlength="80" value="<?= h($walletUser) ?>" placeholder="Nhập đúng tên tài khoản">
+        </label>
+        <button class="btn secondary" type="submit">Tìm tài khoản</button>
+    </form>
+
+    <?php if ($walletUser !== ''): ?>
+        <div class="hr"></div>
+        <?php if (!$walletAccount): ?>
+            <p class="muted">Không tìm thấy tài khoản với tên này.</p>
+        <?php elseif (!$walletCharacters): ?>
+            <p class="muted">Tài khoản này chưa có nhân vật.</p>
+        <?php else: ?>
+            <form method="get" action="<?= h(url('admin/buff-items.php#player-wallet')) ?>">
+                <input type="hidden" name="wallet_user" value="<?= h($walletAccount['user']) ?>">
+                <label class="field"><span>Nhân vật của <?= h($walletAccount['user']) ?></span>
+                    <select name="wallet_player" required>
+                        <option value="">— Chọn nhân vật —</option>
+                        <?php foreach ($walletCharacters as $character): ?>
+                            <option value="<?= (int)$character['id'] ?>" <?= $walletCharacter && (int)$walletCharacter['id'] === (int)$character['id'] ? 'selected' : '' ?>>
+                                <?= h($character['name']) ?> · Cấp <?= (int)$character['level'] ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <button class="btn secondary" type="submit">Xem số dư</button>
+            </form>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <?php if (!$connection || ($connection['wallet_version'] ?? 0) !== 1): ?>
+        <p class="alert info">Để chỉnh ví, import <code>WebAdmin/MIGRATION_PLAYER_WALLET.sql</code> rồi chạy game bằng WebAdmin JAR mới.</p>
+    <?php elseif ($walletError !== ''): ?>
+        <p class="alert error" role="alert"><?= h($walletError) ?></p>
+    <?php elseif ($wallet): ?>
+        <dl class="kv">
+            <dt>Trạng thái</dt><dd><?= $wallet['online'] ? 'Online' : 'Offline' ?></dd>
+            <dt>Vàng</dt><dd><strong><?= number_format((float)$wallet['gold'], 0, ',', '.') ?></strong></dd>
+            <dt>Ngọc</dt><dd><strong><?= number_format((float)$wallet['gems'], 0, ',', '.') ?></strong></dd>
+        </dl>
+        <?php if (!$wallet['adjustable']): ?>
+            <p class="alert info">Nhân vật đang đổi phiên hoặc điều khiển đệ tử. Chuyển về nhân vật chính rồi tải lại.</p>
+        <?php elseif (PHP_INT_SIZE < 8): ?>
+            <p class="alert info">Dùng PHP 64 bit để chỉnh số dư tới 20 tỷ.</p>
+        <?php else: ?>
+            <form method="post" data-confirm="Xác nhận thay đổi Vàng và Ngọc của nhân vật đã chọn?" data-live-submit>
+                <?php live_fields('player_wallet', $connection); ?>
+                <input type="hidden" name="wallet_account" value="<?= (int)$walletAccount['id'] ?>">
+                <input type="hidden" name="wallet_player" value="<?= (int)$walletCharacter['id'] ?>">
+                <label class="field"><span>Thao tác</span>
+                    <select name="wallet_mode">
+                        <option value="add" <?= input('wallet_mode') === 'add' ? 'selected' : '' ?>>Cấp thêm</option>
+                        <option value="take" <?= input('wallet_mode') === 'take' ? 'selected' : '' ?>>Thu hồi</option>
+                    </select>
+                </label>
+                <div class="split">
+                    <label class="field"><span>Số Vàng</span><input type="number" name="wallet_gold" min="0" max="<?= PLAYER_WALLET_MAX ?>" step="1" value="<?= h(input('wallet_gold') ?: '0') ?>"></label>
+                    <label class="field"><span>Số Ngọc</span><input type="number" name="wallet_gems" min="0" max="<?= PLAYER_WALLET_MAX ?>" step="1" value="<?= h(input('wallet_gems') ?: '0') ?>"></label>
+                </div>
+                <p class="muted">Mỗi loại có số dư từ 0 đến 20 tỷ. Số thực cấp hoặc thu hồi được ghi trong Nhật ký lệnh game.</p>
+                <?php live_password_field(); ?>
+                <button type="submit">Lưu thay đổi Vàng &amp; Ngọc</button>
+            </form>
+        <?php endif; ?>
+    <?php endif; ?>
+</section>

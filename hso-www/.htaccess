@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+<IfModule setenvif_module>
+    SetEnvIfExpr "%{CONN_REMOTE_ADDR} =~ /^([0-9A-Fa-f:.]+)$/" HSO_CONNECTION_IP=$1
+</IfModule>
+<FilesMatch "(?i)(^\.|\.(sql|log|ini|conf|properties|bat|sh|zip|bak|md)$|^config\.php$)">
+    Require all denied
+</FilesMatch>

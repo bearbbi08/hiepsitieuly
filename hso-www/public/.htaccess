@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+<FilesMatch "(?i)(^\.|\.(sql|log|ini|conf|bat|sh|zip|bak|md)$|^config\.php$)">
+    Require all denied
+</FilesMatch>

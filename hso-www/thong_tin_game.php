@@ -1,0 +1,3 @@
+<?php require __DIR__.'/app/bootstrap.php'; $pageTitle='Thông tin & hỗ trợ'; require __DIR__.'/app/header.php'; ?>
+<section class="panel"><h1>Thông tin & hỗ trợ</h1><p class="preserve"><?= h(settings()['support']) ?></p><h2>Bắt đầu chơi</h2><ol><li>Tải đúng bản game qua liên kết trên trang chủ.</li><li>Đăng ký tài khoản trên website.</li><li>Mở game, chọn máy chủ rồi đăng nhập bằng tài khoản vừa tạo.</li></ol><p>Chưa có link tải hoặc không kết nối được máy chủ? Hãy liên hệ admin qua Group Telegram.</p><a class="btn" href="<?= h(settings()['zalo_url'] ?: url()) ?>">Liên hệ admin</a></section>
+<?php require __DIR__.'/app/footer.php'; ?>

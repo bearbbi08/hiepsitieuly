@@ -16,3 +16,45 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# Secrets, original snapshots and Windows runtime
+/.private/
+/.runtime/
+/.cache/
+/HSOSPK/hso.conf
+/HSOSPK/*.properties
+/HSOSPK/log/
+/HSOSPK/log_server/
+/HSOSPK/ERROR/
+/HSOSPK/LogCheck/
+/HSOSPK/.vscode/
+/HSOSPK/.github/
+/HSOSPK/data/web_admin/
+/HSOSPK/WebAdmin/build/
+/HSOSPK/target/*
+!/HSOSPK/target/Knightageonline-1.0-jar-with-dependencies-panel.jar
+/HSOSPK/restart.flag
+*.lock
+*.log
+*.bak
+*.tmp
+*.zip
+*.pid
+*.sql
+!/hso_spk.sql
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Static game assets are versioned in the ZIPs listed in assets/manifest.json.
+!/assets/*.zip
+/HSOSPK/data/icon/
+/HSOSPK/data/part_char/
+/HSOSPK/data/data_raw/
+/HSOSPK/data/mapnew/
+/HSOSPK/data/msg/
+/HSOSPK/data/msg_eff/
+/HSOSPK/data/msgev/
+/HSOSPK/data/npc/
+!/tests/seed.sql

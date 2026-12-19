@@ -1,0 +1,53 @@
+.guild-shop-heading, .guild-shop-selected, .guild-shop-actions, .guild-shop-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.guild-shop-heading { justify-content: space-between; margin-bottom: 12px; }
+.guild-shop-heading h2, .guild-shop-selected h2 { margin: 0; }
+.guild-shop-selected p { margin: 4px 0 0; }
+.guild-shop-selected { margin-bottom: 18px; }
+.guild-shop-filter { align-items: end; margin-bottom: 18px; }
+.guild-shop-filter .field { flex: 1 1 220px; margin: 0; }
+.guild-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+.guild-shop-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 9px 12px;
+    border: 1px solid var(--line, #505050);
+    border-radius: 10px;
+    background: var(--ink, #181818);
+    padding: 12px;
+}
+
+.guild-shop-item h3 { font-size: 1rem; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.guild-shop-item-text { align-self: center; }
+.guild-shop-select { grid-column: 2; justify-self: start; }
+.guild-shop-price { margin: 5px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.guild-shop-price.is-gold { color: var(--gold, #ffc860); }
+.guild-shop-price.is-gem { color: #79ddd0; }
+
+.guild-shop-icon {
+    display: grid;
+    place-items: center;
+    background: #111315;
+    border: 1px solid var(--line, #505050);
+    border-radius: 9px;
+    width: 58px;
+    height: 58px;
+}
+
+.guild-shop-icon img { display: block; width: 46px; height: 46px; object-fit: contain; image-rendering: pixelated; }
+.guild-shop-editor, #them-vat-pham { scroll-margin-top: 84px; }
+
+@media (max-width: 1150px) {
+    .guild-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 660px) {
+    .guild-shop-grid { grid-template-columns: minmax(0, 1fr); }
+}

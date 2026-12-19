@@ -1,0 +1,50 @@
+port: 19129
+mysql-host: 127.0.0.1:13306
+mysql-user: sparks
+mysql-password: CHANGE_ME
+mysql-database: hso_spk
+debug: false
+indexRes: 80
+indexCharPar: 2389
+exp: 1
+#exp server
+lvmax: 139
+# lvmax sv
+giakmngoc : 1
+#ngọc khuyến mại
+giakmgold : 1
+# vàng khuyến mại
+vang : 5000000
+# gold vào game
+kimcuong :1999999999
+# ngọc vào game
+event: 4
+allow_ip_client: 1200
+time_client_disconnect: 10000
+server_admin: false
+ratio_hp: 1.5
+time_RemoveSessions: 60000
+thongbao: Chao Mung Ban Den Voi Sever hiep si tieu ly
+server_name: hiepsi
+bot_name:
+bot_tokken:
+
+# Cấu hình chiến trường (Calendar: 1=Chủ Nhật, 2=Thứ Hai, ..., 7=Thứ Bảy)
+chien_truong_days: 2,3,4,5,6,7
+chien_truong_register_hour: 19
+chien_truong_register_minute: 45
+chien_truong_start_hour: 20
+chien_truong_start_minute: 0
+chien_truong_battle_minutes: 60
+chien_truong_houses_per_faction: 7
+chien_truong_respawn_houses: true
+
+# Vang  = Vàng vào game được bao nhiêu
+# kimcuong = Ngọc vào game được bao nhiêu
+# giakm = giá khuyến mại đổi coin trong npc Zulu
+#1 Sự Kiện Noel
+#2 Sự Kiện Hè
+#3 Sự Kiện Vu lan
+#4 Sự Kiện Tết Nguyên Đán
+#5 Sự Kiện Trung Thu
+#6 Sự Kiện Hallowen

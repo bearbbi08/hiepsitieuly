@@ -1,0 +1,26 @@
+name: SPARKS on Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/windows/**"
+      - "tests/**"
+      - "hso_spk.sql"
+      - ".github/workflows/windows.yml"
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Check out the public commit
+        shell: powershell
+        run: |
+          git clone --quiet --depth 1 "https://github.com/$env:GITHUB_REPOSITORY.git" app
+          if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+          if ((git -C app rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'The head changed during checkout' }
+      - name: Install, launch and stop SPARKS
+        shell: powershell
+        run: .\app\tests\windows.ps1

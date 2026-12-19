@@ -1,0 +1,12 @@
+# The HSO game login entry point handles POST, transport and authentication in PHP.
+Require all denied
+
+<Files "game-auth.php">
+    AuthMerging Off
+    Require all granted
+</Files>
+
+<Files "game-wallet.php">
+    AuthMerging Off
+    Require all granted
+</Files>
